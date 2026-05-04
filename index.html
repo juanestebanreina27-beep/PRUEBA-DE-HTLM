@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Asimétrico | Q-Core</title>
+    
+    <!-- Fuentes Premium: Outfit (Sans) y JetBrains Mono (Monospace) - [Anti-Inter Ban] -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Phosphor Icons - [Anti-Emoji Policy] -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Tailwind CSS v3 vía CDN con Configuración Inyectada -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        zinc: {
+                            50: '#fafafa', 100: '#f4f4f5', 200: '#e4e4e7', 300: '#d4d4d8',
+                            400: '#a1a1aa', 500: '#71717a', 600: '#52525b', 700: '#3f3f46',
+                            800: '#27272a', 900: '#18181b', 950: '#09090b',
+                        }
+                    },
+                    animation: {
+                        'breathe-outer': 'breatheOuter 3s ease-in-out infinite',
+                        'breathe-inner': 'breatheInner 3s ease-in-out infinite 0.5s',
+                        'blink': 'blink 1s step-end infinite',
+                    },
+                    keyframes: {
+                        breatheOuter: {
+                            '0%, 100%': { transform: 'scale(1)', opacity: '0.5' },
+                            '50%': { transform: 'scale(1.5)', opacity: '0' },
+                        },
+                        breatheInner: {
+                            '0%, 100%': { transform: 'scale(1)', opacity: '0.8' },
+                            '50%': { transform: 'scale(1.2)', opacity: '0' },
+                        },
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Aceleración por hardware y físicas emuladas */
+        .spring-transition {
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .fade-transition {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        /* Ocultar barra de scroll para estética limpia */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #e4e4e7; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4d4d8; }
+    </style>
+</head>
+<body class="min-h-[100dvh] bg-[#f9fafb] text-zinc-950 font-sans antialiased selection:bg-emerald-500/30 overflow-x-hidden">
+
+    <!-- Layout Asimétrico (Varianza 8) -->
+    <main class="w-full max-w-[1400px] mx-auto px-4 md:px-12 py-16 md:py-32 flex flex-col gap-24 md:gap-40">
+        
+        <!-- Hero Section Asimétrico -->
+        <section class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-16 items-end fade-in-section opacity-0 translate-y-8 fade-transition" style="transition-delay: 0.1s;">
+            <div class="md:col-span-8 flex flex-col gap-6">
+                <div class="flex items-center gap-3">
+                    <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                    <span class="text-sm font-mono tracking-wider text-zinc-500 uppercase">Sistema En Línea — v2.4.1</span>
+                </div>
+                <!-- Tipografía Determinista: Sin centrar, alto contraste -->
+                <h1 class="text-5xl md:text-7xl lg:text-[5.5rem] tracking-tighter leading-[0.95] font-medium text-zinc-950">
+                    Cuantifica el caos.<br />
+                    <span class="text-zinc-400">Despliega con orden.</span>
+                </h1>
+            </div>
+
+            <div class="md:col-span-4 flex flex-col gap-4 md:pb-4">
+                <p class="text-base text-zinc-600 leading-relaxed max-w-[40ch]">
+                    Olvída las suposiciones abstractas. Monitorea flujos de trabajo asíncronos con latencia de 12.4ms a través de nodos distribuidos.
+                </p>
+                <!-- Botón con feedback táctil y Liquid Glass sutil -->
+                <button class="self-start mt-4 bg-zinc-950 text-white px-6 py-3 rounded-full text-sm font-medium hover:bg-emerald-600 transition-colors duration-300 active:scale-[0.98] active:-translate-y-[1px] flex items-center gap-2 group shadow-[inset_0_1px_0_rgba(255,255,255,0.2)]">
+                    Inicializar Secuencia
+                    <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Bento Grid Engine 2.0 -->
+        <section class="flex flex-col gap-16 fade-in-section opacity-0 translate-y-8 fade-transition" style="transition-delay: 0.3s;">
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12">
+                
+                <!-- Card 1: Command Input (7 Columnas) -->
+                <div class="md:col-span-7 flex flex-col gap-6">
+                    <!-- Contenedor puro, sin texto adentro -->
+                    <div class="w-full bg-white border border-zinc-200/50 rounded-[2.5rem] p-8 md:p-12 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] aspect-video md:aspect-[4/3] flex items-center justify-center relative overflow-hidden group">
+                        
+                        <div class="w-full max-w-md flex flex-col items-center z-10">
+                            <!-- Input simulado con Liquid Glass refraction en hover -->
+                            <div class="w-full bg-zinc-50 border border-zinc-200/60 rounded-2xl p-4 flex items-center gap-3 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] relative overflow-hidden transition-all duration-300 group-hover:border-zinc-300">
+                                <i class="ph-bold ph-magnifying-glass text-zinc-400 group-hover:text-emerald-500 transition-colors"></i>
+                                
+                                <div class="flex-1 flex items-center min-h-[24px]">
+                                    <span id="typewriter-text" class="text-zinc-700 text-base font-medium truncate"></span>
+                                    <span class="w-0.5 h-5 bg-emerald-500 ml-0.5 inline-block animate-blink"></span>
+                                </div>
+                        
+                                <div class="flex bg-white border border-zinc-200 rounded-lg p-1.5 shadow-sm text-zinc-400">
+                                    <i class="ph-duotone ph-sparkle"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- Etiqueta externa (Regla Bento 2.0) -->
+                    <div class="pl-4">
+                        <h3 class="text-xl font-medium tracking-tight text-zinc-950">Motor de Consultas</h3>
+                        <p class="text-sm text-zinc-500 mt-1 max-w-[40ch]">Búsqueda léxica en tiempo real con latencia inferior a 47.2ms.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2: Live Status Breathing (5 Columnas) -->
+                <div class="md:col-span-5 flex flex-col gap-6">
+                    <div class="w-full bg-white border border-zinc-200/50 rounded-[2.5rem] p-8 md:p-12 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] aspect-video md:aspect-[4/3] flex items-center justify-center relative overflow-hidden">
+                        
+                        <!-- Breathing Core -->
+                        <div class="relative flex items-center justify-center">
+                            <div class="absolute w-24 h-24 rounded-full bg-emerald-500/20 animate-breathe-outer"></div>
+                            <div class="absolute w-16 h-16 rounded-full bg-emerald-500/30 animate-breathe-inner"></div>
+                            <div class="relative z-10 w-12 h-12 bg-white border border-zinc-200 shadow-sm rounded-full flex items-center justify-center text-emerald-500">
+                                <i class="ph-fill ph-shield-check text-2xl"></i>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Alert Badge (Aparece vía JS) -->
+                        <div id="dynamic-alert" class="absolute top-8 left-0 right-0 flex justify-center opacity-0 -translate-y-4 transition-all duration-500 cubic-bezier(0.175, 0.885, 0.32, 1.275)">
+                            <div class="bg-zinc-950 text-white px-4 py-2 rounded-full text-sm font-medium flex items-center gap-2 shadow-lg">
+                                <i class="ph-bold ph-warning-circle text-orange-400"></i>
+                                <span>Anomalía detectada: Nodo 04</span>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="pl-4">
+                        <h3 class="text-xl font-medium tracking-tight text-zinc-950">Telemetría de Nodos</h3>
+                        <p class="text-sm text-zinc-500 mt-1 max-w-[40ch]">Monitoreo de estado con físicas de inercia y alertas.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Card 3: Intelligent List (Fila completa, 12 Columnas) -->
+            <div class="grid grid-cols-1 gap-8 md:gap-12">
+                <div class="flex flex-col gap-6">
+                    <div class="w-full bg-white border border-zinc-200/50 rounded-[2.5rem] p-8 md:p-12 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] min-h-[400px] flex items-center">
+                        
+                        <div class="w-full max-w-2xl mx-auto flex flex-col relative border-t border-zinc-100" id="intelligent-list">
+                            <!-- Los items se generan e inyectan vía JS para emular el Auto-sorting -->
+                        </div>
+
+                    </div>
+                    
+                    <div class="pl-4 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                        <div>
+                            <h3 class="text-xl font-medium tracking-tight text-zinc-950">Lista Auto-Orquestada</h3>
+                            <p class="text-sm text-zinc-500 mt-1">Re-priorización algorítmica sin intervención manual.</p>
+                        </div>
+                        <div class="md:text-right">
+                            <span class="text-xs font-mono text-zinc-400 uppercase tracking-widest">Memoria: 24.8 GB Asignados</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Scripts para emular Framer Motion y Micro-Interacciones -->
+    <script>
+        // 1. Efecto de entrada en cascada al cargar (Fade In)
+        document.addEventListener("DOMContentLoaded", () => {
+            const sections = document.querySelectorAll('.fade-in-section');
+            setTimeout(() => {
+                sections.forEach(section => {
+                    section.classList.remove('opacity-0', 'translate-y-8');
+                    section.classList.add('opacity-100', 'translate-y-0');
+                });
+            }, 100);
+        });
+
+        // 2. Typewriter Perpetuo (Command Input)
+        const prompts = [
+            "Aislar vulnerabilidades en base de datos...",
+            "Extrapolar métricas de latencia de Q3...",
+            "Generar reporte de carga de servidores..."
+        ];
+        let promptIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterEl = document.getElementById('typewriter-text');
+
+        function typeWriter() {
+            const currentPrompt = prompts[promptIndex];
+            
+            if (isDeleting) {
+                typewriterEl.textContent = currentPrompt.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterEl.textContent = currentPrompt.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 30 : 50;
+
+            if (!isDeleting && charIndex === currentPrompt.length) {
+                typeSpeed = 2500; // Pausa al terminar de escribir
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                promptIndex = (promptIndex + 1) % prompts.length;
+                typeSpeed = 500; // Pausa antes de escribir la siguiente
+            }
+
+            setTimeout(typeWriter, typeSpeed);
+        }
+        setTimeout(typeWriter, 1000);
+
+        // 3. Alerta Dinámica (Dynamic Island Pop-up)
+        const alertEl = document.getElementById('dynamic-alert');
+        setInterval(() => {
+            // Mostrar
+            alertEl.style.opacity = '1';
+            alertEl.style.transform = 'translateY(0)';
+            
+            // Ocultar después de 3 segundos
+            setTimeout(() => {
+                alertEl.style.opacity = '0';
+                alertEl.style.transform = 'translateY(-1rem)';
+            }, 3000);
+        }, 6000);
+
+        // 4. Intelligent List (Auto-sorting emulando layoutId)
+        let tasks = [
+            { id: 't1', title: 'Sincronizar clúster Alpha', status: 'pending', time: '14.2s', icon: 'ph-clock' },
+            { id: 't2', title: 'Purgar caché redundante', status: 'active', time: '0.8ms', icon: 'ph-activity', spin: true },
+            { id: 't3', title: 'Cifrado de end-points', status: 'done', time: '-', icon: 'ph-check-circle' },
+        ];
+        const listContainer = document.getElementById('intelligent-list');
+
+        function renderList() {
+            listContainer.innerHTML = '';
+            tasks.forEach((task, index) => {
+                const isDone = task.status === 'done';
+                const isActive = task.status === 'active';
+                
+                let bgColor = isActive ? 'bg-emerald-100/50 text-emerald-600' : isDone ? 'bg-zinc-100 text-zinc-400' : 'bg-orange-100/50 text-orange-600';
+                let textColor = isDone ? 'text-zinc-400 line-through decoration-zinc-300' : 'text-zinc-800';
+                let spinClass = task.spin ? 'animate-spin-slow' : '';
+
+                const itemHTML = `
+                    <div class="py-5 flex items-center justify-between border-b border-zinc-100 spring-transition" style="transform: translateY(0); opacity: 1;" id="${task.id}">
+                        <div class="flex items-center gap-4">
+                            <div class="p-2 rounded-xl flex items-center justify-center ${bgColor}">
+                                <i class="ph-duotone ${task.icon} text-xl ${spinClass}"></i>
+                            </div>
+                            <span class="text-base font-medium ${textColor}">
+                                ${task.title}
+                            </span>
+                        </div>
+                        <span class="font-mono text-sm text-zinc-400">
+                            ${task.time}
+                        </span>
+                    </div>
+                `;
+                listContainer.innerHTML += itemHTML;
+            });
+        }
+
+        renderList();
+
+        // Lógica de re-ordenamiento perpetuo
+        setInterval(() => {
+            const firstItemEl = listContainer.firstElementChild;
+            
+            // Animación de salida del primer elemento
+            firstItemEl.style.transform = 'translateY(-20px)';
+            firstItemEl.style.opacity = '0';
+            
+            setTimeout(() => {
+                // Mutar array de datos
+                const firstTask = tasks.shift();
+                tasks.push(firstTask);
+                
+                // Re-renderizar
+                renderList();
+                
+                // Animar entrada del nuevo último elemento
+                const lastItemEl = listContainer.lastElementChild;
+                lastItemEl.style.transition = 'none';
+                lastItemEl.style.transform = 'translateY(20px)';
+                lastItemEl.style.opacity = '0';
+                
+                // Forzar reflow
+                void lastItemEl.offsetWidth;
+                
+                lastItemEl.style.transition = 'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                lastItemEl.style.transform = 'translateY(0)';
+                lastItemEl.style.opacity = '1';
+                
+            }, 300); // Esperar a que termine el fade-out
+        }, 4000);
+
+    </script>
+</body>
+</html>
